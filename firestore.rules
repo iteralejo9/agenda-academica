@@ -1,0 +1,52 @@
+rules_version = '2';
+
+// Reglas de seguridad de Cloud Firestore - Agenda académica.
+// Cada estudiante solo puede leer, crear, modificar y eliminar SUS tareas.
+// Estas reglas se ejecutan en el servidor: ocultar botones en la app no basta.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /tareas/{tareaId} {
+
+      function autenticado() {
+        return request.auth != null;
+      }
+
+      function esPropietario() {
+        return autenticado() && resource.data.ownerId == request.auth.uid;
+      }
+
+      function datosValidos(d) {
+        return d.keys().hasOnly(['ownerId', 'titulo', 'estado', 'fechaLimite',
+                                 'creadoEn', 'actualizadoEn'])
+          && d.keys().hasAll(['ownerId', 'titulo', 'estado', 'fechaLimite'])
+          && d.titulo is string
+          && d.titulo.trim().size() > 0          // título vacío -> rechazado
+          && d.titulo.size() <= 120
+          && d.estado in ['pendiente', 'completa']
+          && d.fechaLimite is timestamp;
+      }
+
+      // READ: solo el propietario. Las consultas deben filtrar por ownerId.
+      allow read: if esPropietario();
+
+      // CREATE: la tarea debe quedar a nombre del usuario que la crea.
+      allow create: if autenticado()
+        && request.resource.data.ownerId == request.auth.uid
+        && datosValidos(request.resource.data);
+
+      // UPDATE: solo el propietario y sin cambiar de dueño.
+      allow update: if esPropietario()
+        && request.resource.data.ownerId == resource.data.ownerId
+        && datosValidos(request.resource.data);
+
+      // DELETE: solo el propietario.
+      allow delete: if esPropietario();
+    }
+
+    // Todo lo demás está cerrado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
