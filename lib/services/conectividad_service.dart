@@ -9,9 +9,11 @@ class ConectividadService {
   final Connectivity _connectivity;
 
   /// Emite el estado actual y luego cada cambio.
-  Stream<bool> get enLinea async* {
+  Stream<bool> get enLinea => _estados().distinct();
+
+  Stream<bool> _estados() async* {
     yield _hayRed(await _connectivity.checkConnectivity());
-    yield* _connectivity.onConnectivityChanged.map(_hayRed).distinct();
+    yield* _connectivity.onConnectivityChanged.map(_hayRed);
   }
 
   Future<bool> hayConexion() async =>

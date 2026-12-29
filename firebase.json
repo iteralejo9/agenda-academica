@@ -2,5 +2,24 @@
   "firestore": {
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "pipoproyecto",
+          "appId": "1:676565134492:android:e069852bc1982346c35159",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "pipoproyecto",
+          "configurations": {
+            "android": "1:676565134492:android:e069852bc1982346c35159"
+          }
+        }
+      }
+    }
   }
 }

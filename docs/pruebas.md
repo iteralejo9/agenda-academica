@@ -11,7 +11,7 @@
 | 5 | Recuperar la conexión | Desactivar modo avión | La franja desaparece; el icono ☁↑ se quita; la tarea aparece en la consola de Firestore | | | `capturas/05.png` |
 | 6 | Cerrar y abrir la aplicación | Cerrar la app por completo (también probar en modo avión) → abrirla | Entra con la sesión guardada y muestra las tareas persistidas | | | `capturas/06.png` |
 | 7 | Prueba en el simulador de reglas | Consola de Firestore → Reglas → *Zona de pruebas*: `get /tareas/{idDeA}` autenticado como uid de B | Resultado: **Denegado** | | | `capturas/07.png` |
-| 8 | Pruebas unitarias | `flutter test` | 6 pruebas superadas | | | `capturas/08.png` |
+| 8 | Pruebas unitarias | `flutter test` | 7 pruebas superadas | | | `capturas/08.png` |
 
 ## Fallos posibles y correcciones
 

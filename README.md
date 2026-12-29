@@ -48,7 +48,8 @@ lib/
   screens/tarea_form_screen.dart pantalla 3
   widgets/banner_conexion.dart  aviso de desconexión
 firestore.rules                 reglas de seguridad
-test/tarea_test.dart            pruebas unitarias
+test/tarea_test.dart            pruebas del modelo
+test/banner_conexion_test.dart  prueba del aviso de desconexión
 docs/                           respuestas y registro de pruebas
 ```
 
@@ -87,6 +88,13 @@ Requisitos: Flutter 3.50 o superior, Android Studio con un emulador o un teléfo
    flutter test
    flutter run
    ```
+
+### Si el emulador va lento
+
+- En `~/.android/avd/<nombre>.avd/config.ini`: `hw.gpu.enabled=yes`, `hw.gpu.mode=host`, `hw.ramSize=3G` y pantalla de 720x1600 (densidad 280).
+- Dejar el emulador abierto y usar *hot reload* (tecla `r` en `flutter run`) en vez de volver a compilar.
+- Para ver la fluidez real, usar un teléfono con `flutter run --release`: el modo debug siempre es más lento.
+- Cerrar juegos y programas pesados mientras se prueba.
 
 ## Seguridad
 

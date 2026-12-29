@@ -97,7 +97,7 @@ class _TareasScreenState extends State<TareasScreen> {
 
   /// Prueba 2 del plan: desde la cuenta B, intentar leer una tarea de A.
   Future<void> _pruebaDeSeguridad() async {
-    final controlador = TextEditingController();
+    var idEscrito = '';
     final id = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -109,7 +109,7 @@ class _TareasScreenState extends State<TareasScreen> {
                 'Pega el ID de una tarea de OTRA cuenta (mantén pulsada una tarea para copiar su ID). La app intentará leerla directamente en el servidor.'),
             const SizedBox(height: 12),
             TextField(
-              controller: controlador,
+              onChanged: (v) => idEscrito = v,
               decoration: const InputDecoration(
                 labelText: 'ID de la tarea',
                 border: OutlineInputBorder(),
@@ -122,12 +122,11 @@ class _TareasScreenState extends State<TareasScreen> {
               onPressed: () => Navigator.pop(ctx),
               child: const Text('Cancelar')),
           FilledButton(
-              onPressed: () => Navigator.pop(ctx, controlador.text),
+              onPressed: () => Navigator.pop(ctx, idEscrito),
               child: const Text('Probar')),
         ],
       ),
     );
-    controlador.dispose();
     if (id == null || id.trim().isEmpty || !mounted) return;
     final resultado = await widget.servicio.probarLecturaDirecta(id);
     if (!mounted) return;
